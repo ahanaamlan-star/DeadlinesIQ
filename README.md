@@ -1,3 +1,17 @@
+# 🚀 DeadlineIQ
+
+## 🔗 Quick Access
+
+### 🌐 Live Application
+https://deadlineiq-814982496499.asia-southeast1.run.app
+
+### 📄 Project Documentation (Google Doc)
+https://docs.google.com/document/d/1R7EPgdmShTZIPvjRZelzSsgYnDQnaUm33MeCTgGT2aw/edit?usp=sharing
+
+---
+
+>> **Note for Evaluators:** The complete project documentation, architecture, implementation details, and solution overview are available in the Google Project Documentation linked above.
+---
 # DeadlineIQ: AI Productivity Companion & Cognitive Strategist
 
 > A next-generation full-stack attention companion designed to conquer executive dysfunction, automate time-blocking, and guide you through high-stakes deadlines with conversational AI partnership.
