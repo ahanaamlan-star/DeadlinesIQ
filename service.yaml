@@ -1,0 +1,51 @@
+# Declarative Google Cloud Run Service Manifest (Knative Service Specification)
+# Deploy or update this service with: gcloud run services replace service.yaml
+# Or: gcloud beta run services replace service.yaml
+
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: deadline-iq
+  namespace: "668904846660" # Replace with your GCP project ID or number if using scoped contexts
+  labels:
+    cloud.googleapis.com/location: us-central1 # Default region for high availability
+spec:
+  template:
+    metadata:
+      annotations:
+        # Scale to zero when not in use to optimize cost (excellent for hackathons!)
+        autoscaling.knative.dev/minScale: "0"
+        # Maximum container instances to avoid surprise billing spikes
+        autoscaling.knative.dev/maxScale: "5"
+        # CPU allocation mode: 'always' (CPU is always allocated) or 'on-demand' (allocated during request processing)
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      containerConcurrency: 80 # Number of concurrent requests allowed per container instance
+      timeoutSeconds: 300       # Request handling timeout limit in seconds
+      containers:
+        # Reference to the built container image in Google Container Registry (GCR) or Artifact Registry
+        - image: gcr.io/YOUR_PROJECT_ID/deadline-iq:latest
+          ports:
+            # DeadlineIQ listens on port 3000, mapped by Cloud Run ingress
+            - name: http1
+              containerPort: 3000
+          resources:
+            limits:
+              cpu: "1"        # 1 vCPU allocation
+              memory: 512Mi   # 512MB RAM allocation (optimized for Node.js workloads)
+          env:
+            - name: NODE_ENV
+              value: "production"
+            
+            # NOTE: For secrets like GEMINI_API_KEY, it is a production best practice 
+            # to store them in Secret Manager and map them directly. 
+            # Below is an example of mapping from Google Secret Manager (GSM).
+            # 
+            # To use this, create a secret called 'gemini-api-key' in Secret Manager
+            # and uncomment the block below. Otherwise, use standard env variables.
+            #
+            # - name: GEMINI_API_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: gemini-api-key
+            #       key: latest

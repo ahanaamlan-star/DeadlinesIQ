@@ -1,0 +1,6 @@
+{
+  "name": "DeadlineIQ",
+  "description": "DeadlineIQ is an AI-powered productivity companion that proactively helps students and professionals plan, prioritize, and complete tasks before deadlines are missed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
