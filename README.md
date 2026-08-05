@@ -3,7 +3,7 @@
 ## 🔗 Quick Access
 
 ### 🌐 Live Application
-https://deadlineiq-814982496499.asia-southeast1.run.app
+(https://nimble-pithivier-dff2e3.netlify.app/)
 
 ### 📄 Project Documentation (Google Doc)
 https://docs.google.com/document/d/1R7EPgdmShTZIPvjRZelzSsgYnDQnaUm33MeCTgGT2aw/edit?usp=sharing
